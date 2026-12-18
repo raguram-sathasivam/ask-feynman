@@ -1,0 +1,105 @@
+:root {
+  --accent: #2563eb;
+  --context: #c2410c;
+  --bar-bg: rgba(17, 24, 39, 0.92);
+  --bar-fg: #f9fafb;
+  /* Must match the iframe element's scheme (normal). A mismatch makes Chromium
+     paint an opaque backdrop behind the frame in dark mode, and that backdrop
+     would be captured instead of the page. The bar's colours are fixed anyway. */
+  color-scheme: normal;
+}
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  outline: none;
+  cursor: wait;
+}
+#stage.frozen { cursor: crosshair; }
+#stage.context-mode { cursor: cell; }
+#stage.sending { cursor: progress; }
+#snapshot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+#stage.frozen::after {
+  /* faint veil so it is obvious the page is frozen */
+  content: "";
+  position: fixed;
+  inset: 0;
+  box-shadow: inset 0 0 0 3px var(--accent);
+  pointer-events: none;
+}
+.box {
+  position: fixed;
+  border: 2px solid var(--accent);
+  background: rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+.box.context {
+  border: 2px dashed var(--context);
+  background: rgba(194, 65, 12, 0.10);
+  box-shadow: none;
+}
+.box[data-label]::before {
+  content: attr(data-label);
+  position: absolute;
+  top: -22px;
+  left: -2px;
+  padding: 1px 6px;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;
+}
+.box.context[data-label]::before { background: var(--context); }
+#bar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(680px, calc(100vw - 32px));
+  box-sizing: border-box;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bar-bg);
+  color: var(--bar-fg);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+}
+#bar.error { background: #7f1d1d; }
+#bar[hidden] { display: none; }
+#hint { margin: 0; flex: 1 1 260px; }
+button {
+  font: inherit;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+button:hover { background: rgba(255, 255, 255, 0.12); }
+button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+#ctx[aria-pressed="true"] { background: var(--context); border-color: var(--context); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Feynman fixture</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<style>
+  body { font: 17px/1.6 Georgia, serif; max-width: 760px; margin: 24px auto; padding: 0 16px; color: #222; background: #fff; }
+  h1, h2 { font-family: system-ui, sans-serif; }
+  pre { background: #f4f4f4; padding: 12px; border-radius: 6px; overflow-x: auto; font-size: 14px; }
+  figure { margin: 24px 0; }
+  .chart-row { display: flex; gap: 16px; align-items: flex-start; }
+  #marker { width: 40px; height: 40px; background: #ff00ff; flex: none; }
+  .legend { font: 13px system-ui, sans-serif; display: flex; gap: 16px; margin-top: 6px; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 6px; background: var(--c); }
+  #mover { position: relative; height: 70px; background: #eef3ff; border-radius: 8px; overflow: hidden; }
+  #mover div { position: absolute; top: 15px; width: 40px; height: 40px; border-radius: 50%; background: #1d4ed8; animation: slide 2s linear infinite alternate; }
+  @keyframes slide { from { left: 0; } to { left: calc(100% - 40px); } }
+  table { border-collapse: collapse; font: 14px system-ui, sans-serif; }
+  td, th { border: 1px solid #ccc; padding: 4px 8px; }
+  iframe { width: 100%; height: 130px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<h1>How sign-ups grew</h1>
+
+<h2 id="s-prose">Prose</h2>
+<p id="prose">Sign-ups climbed steadily through March. <span id="sentence">Between week 6 and week 9 the cumulative total stayed flat, so the chart shows no net increase over that stretch.</span> Growth resumed after the referral launch.</p>
+
+<h2 id="s-code">Code</h2>
+<pre id="code"><code class="language-python">def cumulative(daily):
+    total = 0
+    out = []
+    for n in daily:
+        total += n
+        out.append(total)
+    return out
+</code></pre>
+
+<h2 id="s-math">Math</h2>
+<p id="katex-p">Completing the square gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mi>b</mi><mo>±</mo><msqrt><mrow><msup><mi>b</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>a</mi><mi>c</mi></mrow></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.3845em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0395em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span><span class="mord mathnormal mtight">a</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">b</span><span class="mbin mtight">±</span><span class="mord sqrt mtight"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9221em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mtight" style="padding-left:0.833em;"><span class="mord mtight"><span class="mord mathnormal mtight">b</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7463em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mbin mtight">−</span><span class="mord mtight">4</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">c</span></span></span><span style="top:-2.8821em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail mtight" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1179em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span> for any quadratic.</p>
+<p id="mathml-p">In MathML the growth rate is <math><semantics><mrow><mfrac><mrow><mi>d</mi><mi>N</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\frac{dN}{dt} = 0</annotation></semantics></math> on the plateau.</p>
+
+<h2 id="s-svg">Diagram</h2>
+<figure>
+<svg id="diagram" width="640" height="120" viewBox="0 0 640 120" role="img" aria-label="Request path">
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+  <g font-family="system-ui" font-size="14" text-anchor="middle">
+    <rect x="10" y="35" width="120" height="50" rx="8" fill="#dbeafe" stroke="#1d4ed8"/><text x="70" y="65">Browser</text>
+    <rect x="180" y="35" width="120" height="50" rx="8" fill="#fef3c7" stroke="#b45309"/><text x="240" y="65">Launcher</text>
+    <rect x="350" y="35" width="120" height="50" rx="8" fill="#dcfce7" stroke="#15803d"/><text x="410" y="65">Docker</text>
+    <rect x="510" y="35" width="120" height="50" rx="8" fill="#f3e8ff" stroke="#7e22ce"/><text x="570" y="65">OpenRouter</text>
+    <line x1="130" y1="60" x2="178" y2="60" stroke="#444" marker-end="url(#arr)"/><text x="155" y="30" font-size="11">stdio</text>
+    <line x1="300" y1="60" x2="348" y2="60" stroke="#444" marker-end="url(#arr)"/><text x="325" y="30" font-size="11">exec</text>
+    <line x1="470" y1="60" x2="508" y2="60" stroke="#444" marker-end="url(#arr)"/><text x="490" y="30" font-size="11">HTTPS</text>
+  </g>
+</svg>
+</figure>
+
+<h2 id="s-chart">Chart</h2>
+<p id="chart-intro">The chart below plots the running total of sign-ups for each week since launch.</p>
+<figure>
+  <div class="chart-row">
+    <canvas id="chart" width="480" height="260" aria-label="Cumulative sign-ups by week"></canvas>
+    <div id="marker" title="test marker: must never appear in a crop that excludes it"></div>
+  </div>
+  <div class="legend" id="legend"><span style="--c:#1d4ed8">Cumulative sign-ups</span><span style="--c:#b45309">Target</span></div>
+</figure>
+<p id="chart-after">After week 9 the referral launch pushed the total toward the target line.</p>
+
+<h2 id="s-table">Table</h2>
+<table id="table"><tr><th>Week</th><th>Total</th></tr><tr><td>6</td><td>1,200</td></tr><tr><td>9</td><td>1,200</td></tr></table>
+
+<h2 id="s-frame">Embedded frame</h2>
+<iframe id="frame" title="embedded" srcdoc="<p style='font:16px Georgia'>Inside the frame: <b id='inner'>retention is the share of users still active after 30 days</b>.</p>"></iframe>
+
+<h2 id="s-motion">Moving graphic</h2>
+<div id="mover"><div></div></div>
+<p style="height: 400px"></p>
+
+<script>
+  const c = document.getElementById('chart');
+  const dpr = window.devicePixelRatio || 1;
+  c.style.width = c.width + 'px'; c.style.height = c.height + 'px';
+  c.width *= dpr; c.height *= dpr;
+  const g = c.getContext('2d'); g.scale(dpr, dpr);
+  const W = 480, H = 260, L = 50, B = 220, T = 20, R = 460;
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = '#444'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(L, T); g.lineTo(L, B); g.lineTo(R, B); g.stroke();
+  g.fillStyle = '#333'; g.font = '12px system-ui';
+  g.fillText('Week', (L + R) / 2 - 14, 250);
+  g.save(); g.translate(14, 150); g.rotate(-Math.PI / 2); g.fillText('Total sign-ups', 0, 0); g.restore();
+  const data = [0, 150, 320, 520, 760, 980, 1200, 1200, 1200, 1200, 1420, 1700, 2010];
+  const x = (i) => L + (i * (R - L)) / (data.length - 1), y = (v) => B - (v / 2100) * (B - T);
+  for (const v of [0, 500, 1000, 1500, 2000]) { g.fillText(String(v), 12, y(v) + 4); }
+  data.forEach((_, i) => { if (i % 3 === 0) g.fillText(String(i), x(i) - 3, B + 14); });
+  g.strokeStyle = '#1d4ed8'; g.lineWidth = 3; g.beginPath();
+  data.forEach((v, i) => (i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v)))); g.stroke();
+  g.setLineDash([5, 4]); g.strokeStyle = '#b45309'; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(L, y(1800)); g.lineTo(R, y(1800)); g.stroke();
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<title>Ask Feynman</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an annotated paper. The page on the left with a highlighter mark,
+   the side panel's plain answer on the right, then three ways to use it. */
+:root {
+  --paper: #f3f5f1;
+  --sheet: #fdfdfb;
+  --ink: #18202c;
+  --muted: #5b6470;
+  --rule: #d9ddd6;
+  --blue: #1f46d1;
+  --blue-soft: #e5ebfd;
+  --marker: #ffe45c;
+  --marker-ink: #18202c;
+  --panel: #ffffff;
+  --shadow: 0 1px 2px rgba(24, 32, 44, 0.06), 0 12px 32px rgba(24, 32, 44, 0.08);
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121620;
+    --sheet: #1a1f2b;
+    --ink: #e8ebf1;
+    --muted: #9aa3b2;
+    --rule: #2c3342;
+    --blue: #86a3ff;
+    --blue-soft: #222c47;
+    --marker: #8a7a1f;
+    --marker-ink: #fff8d6;
+    --panel: #1f2533;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121620;
+  --sheet: #1a1f2b;
+  --ink: #e8ebf1;
+  --muted: #9aa3b2;
+  --rule: #2c3342;
+  --blue: #86a3ff;
+  --blue-soft: #222c47;
+  --marker: #8a7a1f;
+  --marker-ink: #fff8d6;
+  --panel: #1f2533;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: clamp(24px, 4vw, 48px) 56px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: clamp(28px, 4vw, 44px); }
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.eyebrow {
+  font: 500 0.78rem/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 0 0 14px;
+}
+h1 {
+  font: 700 clamp(2.6rem, 6vw, 4.6rem)/0.98 var(--display);
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.lead { font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.5; max-width: 30em; margin: 0 0 22px; text-wrap: pretty; }
+.lead mark { background: none; color: inherit; box-shadow: inset 0 -0.42em 0 var(--marker); }
+.trigger { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 0.95rem; margin: 0; padding: 0; list-style: none; }
+.trigger li { display: flex; align-items: center; gap: 8px; }
+kbd {
+  font: 500 0.82rem/1 var(--mono);
+  padding: 4px 7px;
+  border: 1px solid var(--rule);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+/* the scene: a page of the paper, and the panel beside it */
+.scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 22px 22px 26px;
+  box-shadow: var(--shadow);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  margin-top: 28px;
+}
+.sheet .src { font: 400 0.7rem/1.4 var(--mono); color: var(--muted); margin: 0 0 12px; letter-spacing: 0.02em; }
+.sheet h3 { font: 600 0.95rem/1.3 var(--body); margin: 0 0 8px; }
+.sheet p { margin: 0 0 10px; }
+.sheet .dim { color: var(--muted); }
+.hl {
+  color: var(--marker-ink);
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 60% / 100% 88%;
+  border-radius: 2px;
+  padding: 0 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: sweep 1.1s 0.4s cubic-bezier(.4, 0, .2, 1) both;
+}
+@keyframes sweep { from { background-size: 0% 88%; } to { background-size: 100% 88%; } }
+.sheet i.v { font-style: italic; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.panel header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+.panel header b { font: 700 0.86rem/1 var(--display); }
+.chip { font: 500 0.66rem/1 var(--mono); color: var(--blue); border: 1px solid currentColor; border-radius: 999px; padding: 4px 8px; white-space: nowrap; }
+.panel .body { padding: 12px 14px 14px; display: grid; gap: 9px; }
+.panel .body p { margin: 0; }
+.quote { border-left: 3px solid var(--blue); padding-left: 9px; color: var(--muted); font-style: italic; }
+.panel strong { font-weight: 600; }
+.bars { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; align-items: center; font: 400 0.7rem/1.2 var(--mono); color: var(--muted); }
+.track { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--blue-soft); }
+.track span { display: block; height: 100%; background: var(--blue); }
+.track span + span { opacity: 0.55; }
+.track span + span + span { opacity: 0.3; }
+.caption { font: 400 0.68rem/1.3 var(--mono); color: var(--muted); }
+.reading { border-top: 1px dashed var(--rule); padding-top: 9px; }
+.reading b { font: 700 0.78rem/1 var(--display); color: var(--blue); display: block; margin-bottom: 3px; }
+.example { font: 400 0.68rem/1.3 var(--mono); color: var(--muted); text-align: right; margin: 6px 2px 0; }
+
+/* ---------- ways to use it ---------- */
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.way { padding: 18px 22px 4px 0; display: grid; gap: 6px; align-content: start; }
+.way + .way { padding-left: 22px; border-left: 1px solid var(--rule); }
+.way h2 { font: 700 1.2rem/1.2 var(--display); margin: 0; }
+.way p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+.way .how { font: 400 0.78rem/1.5 var(--mono); color: var(--ink); }
+
+/* ---------- what makes it different ---------- */
+.notes { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
+.notes h2 { font: 700 clamp(1.4rem, 2.4vw, 1.9rem)/1.15 var(--display); margin: 0; text-wrap: balance; }
+.notes ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; }
+.notes li { display: grid; gap: 3px; }
+.notes li b { font-weight: 600; }
+.notes li span { color: var(--muted); font-size: 0.95rem; }
+
+.runs {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  font: 400 0.8rem/1.5 var(--mono); color: var(--muted);
+  border-top: 1px solid var(--rule); padding-top: 16px;
+}
+.runs .step { color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 3px 8px; }
+.runs .arrow { color: var(--blue); }
+.runs .aside { flex-basis: 100%; }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .hl { animation: none; } }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .scene { grid-template-columns: minmax(0, 1fr); }
+  .sheet { margin-top: 0; }
+  .ways { grid-template-columns: minmax(0, 1fr); }
+  .way, .way + .way { padding: 16px 0 4px; border-left: 0; }
+  .way + .way { border-top: 1px solid var(--rule); }
+  .notes ul { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<div class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">Browser extension for reading hard things</p>
+      <h1 id="title">Ask Feynman</h1>
+      <p class="lead">Highlight the sentence, formula or figure you're stuck on. A <mark>plain-language explanation</mark> appears right beside the page, written for what you're reading.</p>
+      <ul class="trigger" aria-label="How to start">
+        <li><kbd>Right-click</kbd> ask feynman</li>
+        <li><kbd>⌥⇧E</kbd> selected text</li>
+        <li><kbd>⌥⇧F</kbd> drag around a figure</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="scene" aria-label="Example: a sentence from a research paper and its explanation">
+        <article class="sheet">
+          <p class="src">Attention Is All You Need · §3.2.1</p>
+          <h3>Scaled Dot-Product Attention</h3>
+          <p class="dim">…we compute the dot products of the query with all keys, divide each by √<i class="v">d<sub>k</sub></i>, and apply a softmax function.</p>
+          <p><span class="hl">We suspect that for large values of <i class="v">d<sub>k</sub></i>, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients.</span> To counteract this effect, we scale the dot products by 1/√<i class="v">d<sub>k</sub></i>.</p>
+        </article>
+
+        <aside class="panel" aria-label="Ask Feynman side panel">
+          <header><b>Ask Feynman</b><span class="chip">Writing…</span></header>
+          <div class="body">
+            <p class="quote">…pushing the softmax function into regions where it has extremely small gradients.</p>
+            <p><strong>Big scores make the model stop learning.</strong> Softmax turns scores into shares that add up to 100%.</p>
+            <p>If one score is huge, it takes nearly all of it, like a vote where one ballot counts a million times. Nudging the others changes nothing, so there's nothing left to learn from.</p>
+            <div class="bars" role="img" aria-label="Illustrative shares: without scaling 98, 2 and 0 percent; with scaling 50, 30 and 20 percent">
+              <span>raw</span><span class="track"><span style="width:98%"></span><span style="width:2%"></span></span>
+              <span>÷ √d<sub>k</sub></span><span class="track"><span style="width:50%"></span><span style="width:30%"></span><span style="width:20%"></span></span>
+            </div>
+            <p class="caption">Shares of attention (illustrative)</p>
+            <p>Dividing by √<i>d<sub>k</sub></i> shrinks the scores so every word still gets a say.</p>
+            <p class="reading"><b>Reading on</b>Multi-head attention, next, runs this same step several times side by side.</p>
+          </div>
+        </aside>
+      </div>
+      <p class="example">Example answer, shortened</p>
+    </div>
+  </section>
+
+  <section class="ways" aria-label="Ways to use it">
+    <div class="way">
+      <h2>Text, code and math</h2>
+      <p>Select a passage, a line of code or a formula and ask. Long selections stay readable in the panel.</p>
+      <p class="how">select › right-click › ask feynman</p>
+    </div>
+    <div class="way">
+      <h2>Figures and charts</h2>
+      <p>Drag a box around a diagram, chart or equation image. Add a second box for a legend or axis if it helps.</p>
+      <p class="how">right-click › explain a region</p>
+    </div>
+    <div class="way">
+      <h2>Only on articles</h2>
+      <p>It checks the page first and stays off shops and social feeds, so nothing is spent where it isn't useful.</p>
+      <p class="how">site lists › always / never</p>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="why">
+    <h2 id="why">Written for the page you're on</h2>
+    <ul>
+      <li><b>Starts with the idea, not the jargon</b><span>A plain opening, an everyday example, and terms only once the idea behind them is clear.</span></li>
+      <li><b>Knows what you just read</b><span>It reads the section around your selection and builds on what the page already explained.</span></li>
+      <li><b>Draws when a picture helps</b><span>Small diagrams and charts, drawn in the panel, never a copy of the figure you selected.</span></li>
+      <li><b>Points you onward</b><span>Each answer ends with what to watch for in the next part of the page.</span></li>
+    </ul>
+  </section>
+
+  <footer class="runs" aria-label="How it runs">    
+  </footer>
+</div>

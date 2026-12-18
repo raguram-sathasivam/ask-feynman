@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Feynman</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Ask Feynman</h1>
+    <span id="backend" class="chip" role="status" aria-live="polite">Checking backend…</span>
+  </header>
+
+  <main>
+    <section id="source" class="card" aria-labelledby="source-title" hidden>
+      <div class="card-head">
+        <h2 id="source-title">You selected</h2>
+        <span id="source-kind" class="tag"></span>
+      </div>
+      <div id="preview" class="preview"></div>
+      <button id="toggle" class="link" type="button" aria-controls="preview" aria-expanded="true" hidden>Collapse</button>
+      <p id="source-note" class="note" hidden></p>
+      <p id="source-page" class="page-note" hidden></p>
+    </section>
+
+    <section id="answer" class="card" aria-labelledby="answer-title" aria-live="polite" aria-busy="false" hidden>
+      <h2 id="answer-title" class="sr-only">Explanation</h2>
+      <div id="loading" class="loading" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-text">Working out an explanation…</span>
+        <button id="cancel" type="button" class="secondary">Cancel</button>
+      </div>
+      <div id="body" class="prose"></div>
+      <div id="problem" class="problem" role="alert" hidden>
+        <h3 id="problem-title"></h3>
+        <p id="problem-message"></p>
+        <ol id="problem-steps"></ol>
+        <button id="retry" type="button" hidden>Try again</button>
+        <div id="override" class="row" hidden>
+          <button id="anyway" type="button">Explain anyway</button>
+          <button id="allow-site" type="button" class="secondary">Always allow this site</button>
+        </div>
+      </div>
+      <p id="meta" class="meta" hidden></p>
+      <details id="json" class="json" hidden>
+        <summary>Show JSON</summary>
+        <pre><code id="json-text"></code></pre>
+      </details>
+    </section>
+
+    <div class="actions">
+      <button id="region" type="button">Explain a region</button>
+      <button id="lists" type="button" class="link">Site lists</button>
+    </div>
+
+    <details id="manual" class="card">
+      <summary>Paste text instead</summary>
+      <p class="note">For pages where Chrome blocks selection.</p>
+      <label for="manual-text" class="sr-only">Text to explain</label>
+      <textarea id="manual-text" rows="5" maxlength="8000" spellcheck="false" placeholder="Paste the passage, code or formula"></textarea>
+      <div class="row">
+        <button id="manual-go" type="button">Explain</button>
+        <button id="manual-clear" type="button" class="secondary">Clear</button>
+      </div>
+      <p id="manual-error" class="error-text" role="alert" hidden></p>
+    </details>
+  </main>
+  <script src="sidepanel.js" type="module"></script>
+</body>
+</html>

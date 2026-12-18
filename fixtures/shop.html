@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gadget store MOCK_GATE_SHOP</title>
+  <meta property="og:type" content="product">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Noise-cancelling headphones","offers":{"@type":"Offer","price":"199.00","priceCurrency":"USD"}}</script>
+  <style>body { font: 16px/1.5 system-ui; max-width: 720px; margin: 24px auto; padding: 0 16px; }</style>
+</head>
+<body>
+  <!-- Test fixture: a product page the page check must refuse (the mock
+       decision model answers "product_or_shop" for MOCK_GATE_SHOP). -->
+  <main>
+    <h1>Noise-cancelling headphones</h1>
+    <p id="price">Price: <span itemprop="price">$199.00</span></p>
+    <p id="desc">Adaptive noise cancelling adjusts to your surroundings forty times per second for steady quiet.</p>
+    <p id="battery">Battery life reaches thirty hours with noise cancelling switched on.</p>
+    <button type="button">Add to cart</button>
+    <a href="#buy">Buy now</a>
+  </main>
+</body>
+</html>

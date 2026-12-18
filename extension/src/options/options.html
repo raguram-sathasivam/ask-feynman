@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Feynman site lists</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Site lists</h1>
+    <p class="lead">
+      Ask Feynman explains passages on articles. Before anything is sent, these lists decide first.
+      Pages on neither list are checked by the page check (or, without its key, by page rules).
+      Pasted text is never checked.
+    </p>
+    <p class="hint">
+      One entry per line. <code>example.com</code> covers the site and its subdomains;
+      <code>amazon.*</code> covers every <code>amazon</code> domain; <code>x.com/*/article/*</code> covers only
+      matching addresses. When both lists match, the more specific entry wins.
+    </p>
+    <div class="lists">
+      <section>
+        <label for="never">Never explain on</label>
+        <textarea id="never" rows="16" spellcheck="false"></textarea>
+      </section>
+      <section>
+        <label for="always">Always explain on (skips the page check)</label>
+        <textarea id="always" rows="16" spellcheck="false"></textarea>
+      </section>
+    </div>
+    <div class="row">
+      <button id="save" type="button">Save</button>
+      <button id="defaults" type="button" class="secondary">Restore defaults</button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+  </main>
+  <script src="options.js" type="module"></script>
+</body>
+</html>

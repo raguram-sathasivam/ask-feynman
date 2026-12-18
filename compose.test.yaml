@@ -1,0 +1,39 @@
+# Test-only backend: built with the mock upstream and with no network at all,
+# so tests can never reach OpenRouter or spend credits. Used by ./scripts/test-*.sh.
+name: ask-feynman-test
+
+services:
+  backend:
+    build:
+      context: ./backend
+      target: runtime
+      args:
+        BUILD_TAGS: mockupstream
+        VERSION: test
+    image: ask-feynman-backend:test
+    container_name: ${AF_TEST_CONTAINER:-ask-feynman-test}
+    init: true
+    environment:
+      # A non-default id, so tests prove the setting reaches every request.
+      OPENROUTER_MODEL: test-vendor/configured-model
+    network_mode: none
+    user: "65532:65532"
+    # read_only is omitted: Compose cannot inject an env-sourced secret into a
+    # read-only container. The non-root user can only write /tmp and its home.
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 256m
+    secrets:
+      - openrouter_api_key
+      - jev_api_key
+    volumes:
+      - ${AF_TEST_DIR:?set AF_TEST_DIR}/mocklog:/mocklog
+
+secrets:
+  # Fake keys only; tests set AF_FAKE_OPENROUTER_KEY and AF_FAKE_JEV_KEY themselves.
+  openrouter_api_key:
+    environment: AF_FAKE_OPENROUTER_KEY
+  jev_api_key:
+    environment: AF_FAKE_JEV_KEY

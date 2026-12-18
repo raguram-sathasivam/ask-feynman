@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Ask Feynman: select a region</title>
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <div id="stage" tabindex="-1" aria-describedby="hint">
+    <canvas id="snapshot" aria-hidden="true"></canvas>
+  </div>
+  <div id="bar" role="toolbar" aria-label="Region selection" hidden>
+    <p id="hint"></p>
+    <button id="ctx" type="button" aria-pressed="false" title="Shift-drag or press C">Add context</button>
+    <button id="cancel" type="button" title="Esc">Cancel</button>
+  </div>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  <script src="overlay.js" type="module"></script>
+</body>
+</html>

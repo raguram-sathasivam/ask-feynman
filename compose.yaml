@@ -1,0 +1,47 @@
+# Ask Feynman backend. Manage it with the scripts in ./scripts.
+# No ports are published: Chrome reaches the backend only through
+# `docker exec -i ask-feynman /app/ask-feynman native` run by the launcher.
+name: ask-feynman
+
+services:
+  backend:
+    build:
+      context: ./backend
+      target: runtime
+      args:
+        VERSION: ${ASK_FEYNMAN_VERSION:-local}
+    image: ask-feynman-backend:local
+    container_name: ${ASK_FEYNMAN_CONTAINER:-ask-feynman}
+    restart: unless-stopped
+    environment:
+      OPENROUTER_MODEL: deepseek/deepseek-v4.1-flash
+    init: true
+    user: "65532:65532"
+    # read_only is omitted: Compose cannot inject an env-sourced secret into a
+    # read-only container. The non-root user can only write /tmp and its home.
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 256m
+    cpus: 1.0
+    secrets:
+      - openrouter_api_key
+      - jev_api_key
+    healthcheck:
+      test: ["CMD", "/app/ask-feynman", "healthcheck"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+
+secrets:
+  # The key is read from OPENROUTER_API_KEY in ./.env (git-ignored, chmod 600)
+  # and mounted read-only at /run/secrets/openrouter_api_key. It is not set as
+  # a container environment variable and never enters the image.
+  openrouter_api_key:
+    environment: OPENROUTER_API_KEY
+  # The page check's own OpenRouter key (OPENROUTER_JEV_API_KEY in ./.env),
+  # mounted the same way at /run/secrets/jev_api_key. The line may be empty:
+  # then nothing is mounted and the extension's page rules decide alone.
+  jev_api_key:
+    environment: OPENROUTER_JEV_API_KEY

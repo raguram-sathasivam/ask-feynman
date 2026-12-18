@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Ask Feynman",
+  "version": "1.0.0",
+  "description": "Point at what you don't understand on a page and get a Feynman-style explanation in the side panel.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA06B+fcRO3cRUl24gY++bzmy8b0FHOjlEcsh8SHAsP7l636qPjtMyg2aEyEAXfrXMu2IBrbJnlJ5qiKHVlT+d5MqYF51LZQdfmgKOaOq3GeOCvRbagOuXlZTQSoToxSZsBxMaMwRCV0esKi0VUhMnwe3IqhdKd2AlTx8ezJq5/4uUupgLqGj6NHew71ldIvkE5okQjcxQj6Klp02UdrjxVbZnYWC5GYhcCJDiiRI8Y7tDDz/d1UV3S8RGV+zwNcEK74oKcoRT0tcsqTYieg9pkcUHDh8Kv3hqMsJeIRdc+NvnFrkvbWYzdOnXosbMOohv/H6Idpm6kgABkHWrWQuYbwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "nativeMessaging",
+    "scripting",
+    "sidePanel",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Ask Feynman",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "explain-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "Explain the selected text"
+    },
+    "explain-region": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Explain a region (drag a box)"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "overlay.html",
+        "overlay.js",
+        "overlay.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; img-src 'self' data: blob:; style-src 'self'; base-uri 'none'; form-action 'none'"
+  }
+}

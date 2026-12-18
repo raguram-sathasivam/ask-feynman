@@ -1,0 +1,21 @@
+{
+  "name": "ask-feynman-extension",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:test": "node scripts/build.mjs --test",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "node scripts/verify-dist.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.1.12",
+    "esbuild": "0.25.10",
+    "jsdom": "26.1.0",
+    "katex": "0.16.22",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4"
+  }
+}

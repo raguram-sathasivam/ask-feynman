@@ -1,0 +1,11 @@
+.env
+build/
+extension/node_modules/
+e2e/node_modules/
+e2e/.out/
+extension/dist-test/
+demo/*.mp4
+demo/*.mov
+.DS_Store
+.claude/
+.codex/

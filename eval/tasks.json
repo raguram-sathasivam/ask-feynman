@@ -1,0 +1,188 @@
+[
+  {
+    "id": "prose-cumulative-plateau",
+    "category": "prose",
+    "checks": {
+      "must_mention": [
+        [
+          "total",
+          "cumulative",
+          "running"
+        ],
+        [
+          "no new",
+          "zero",
+          "nobody",
+          "no one",
+          "flat"
+        ]
+      ]
+    },
+    "selection": {
+      "kind": "text",
+      "text": {
+        "target": "The flat stretch between weeks 6 and 9 means no new sign-ups, not that users left.",
+        "before": "The chart shows cumulative sign-ups since launch.",
+        "after": "Growth resumed after the referral launch in week 10.",
+        "format": "prose"
+      },
+      "page": {
+        "title": "How sign-ups grew in our first quarter",
+        "url": "https://example.com/blog/q1-signups",
+        "trail": [
+          "How sign-ups grew",
+          "Reading the chart"
+        ],
+        "earlier": "We launched in January with a waitlist of 40 people. Every week we counted new accounts and added them to a running total.",
+        "later": "Retention is a different measure: it asks how many of those accounts are still active after 30 days. We plot it separately because a cumulative total can never go down."
+      }
+    }
+  },
+  {
+    "id": "prose-attention-softmax",
+    "category": "prose",
+    "checks": {
+      "must_mention": [
+        [
+          "weight",
+          "weights",
+          "share",
+          "proportion"
+        ],
+        [
+          "sum to 1",
+          "sum to one",
+          "add up to 1",
+          "add up to one",
+          "adds up to 1",
+          "add to 1",
+          "probabilit",
+          "100%",
+          "total of 1"
+        ]
+      ]
+    },
+    "selection": {
+      "kind": "text",
+      "text": {
+        "target": "The scores are passed through a softmax so that the attention weights for each query sum to one.",
+        "before": "Each query is compared with every key using a dot product, giving one score per key.",
+        "after": "The output for the query is the weighted sum of the value vectors.",
+        "format": "prose"
+      },
+      "page": {
+        "title": "Attention, step by step",
+        "url": "https://example.com/notes/attention",
+        "trail": [
+          "Scaled dot-product attention"
+        ],
+        "earlier": "A transformer layer turns each token into three vectors: a query, a key and a value.",
+        "later": "Multi-head attention repeats this several times in parallel with different learned projections, then concatenates the results."
+      }
+    }
+  },
+  {
+    "id": "code-js-debounce",
+    "category": "code",
+    "checks": {
+      "must_mention": [
+        [
+          "timer",
+          "timeout",
+          "wait",
+          "delay"
+        ],
+        [
+          "reset",
+          "cancel",
+          "clear",
+          "restart",
+          "start over"
+        ]
+      ]
+    },
+    "selection": {
+      "kind": "text",
+      "text": {
+        "target": "  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), ms);\n  };",
+        "before": "function debounce(fn, ms) {\n  let timer;",
+        "after": "}\n\nsearchBox.addEventListener('input', debounce(runSearch, 300));",
+        "format": "code",
+        "language": "javascript"
+      },
+      "page": {
+        "title": "Making search-as-you-type cheaper",
+        "url": "https://example.com/frontend/debounce",
+        "trail": [
+          "Debouncing"
+        ],
+        "later": "Throttling is a close cousin: instead of waiting for a pause, it runs at most once per interval."
+      }
+    }
+  },
+  {
+    "id": "math-bayes",
+    "category": "math",
+    "checks": {
+      "must_mention": [
+        [
+          "prior",
+          "before",
+          "base rate",
+          "how common"
+        ],
+        [
+          "test",
+          "evidence",
+          "positive",
+          "result"
+        ]
+      ]
+    },
+    "selection": {
+      "kind": "text",
+      "text": {
+        "target": "P(A | B) = P(B | A) · P(A) / P(B)",
+        "before": "For a disease that 1 in 1,000 people have, and a test that is 99% accurate,",
+        "after": "gives only about a 9% chance that a person who tests positive is sick.",
+        "format": "math",
+        "notation": "P(A \\mid B) = \\frac{P(B \\mid A)\\,P(A)}{P(B)}"
+      },
+      "page": {
+        "title": "Why most positive tests for rare diseases are false alarms",
+        "url": "https://example.com/stats/bayes",
+        "trail": [
+          "Bayes' rule"
+        ]
+      }
+    }
+  },
+  {
+    "id": "image-plateau-chart",
+    "category": "image",
+    "checks": {
+      "must_mention": [
+        [
+          "flat",
+          "level",
+          "plateau",
+          "no new",
+          "stays",
+          "doesn't rise",
+          "does not rise",
+          "not rising"
+        ]
+      ]
+    },
+    "selection": {
+      "kind": "image",
+      "target_file": "images/plateau-chart.png",
+      "page": {
+        "title": "How sign-ups grew in our first quarter",
+        "url": "https://example.com/blog/q1-signups",
+        "earlier": "The chart shows cumulative sign-ups since launch, week by week.",
+        "later": "Growth resumed after the referral launch in week 10."
+      }
+    }
+  }
+]
